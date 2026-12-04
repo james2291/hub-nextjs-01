@@ -29,3 +29,50 @@ export const BENCH: Array<{ number: number; label: string }> = [
   { number: 22, label: "Back" },
   { number: 23, label: "Back" },
 ];
+
+/** Positional groups for filtering a squad, in pitch order. */
+export const POSITION_GROUPS = [
+  "Props",
+  "Hookers",
+  "Locks",
+  "Back row",
+  "Scrum-halves",
+  "Fly-halves",
+  "Centres",
+  "Back three",
+] as const;
+export type PositionGroup = (typeof POSITION_GROUPS)[number];
+
+/** The positional group for a shirt number (1–23). */
+export function groupForShirt(shirt: number): PositionGroup {
+  if ([1, 3, 17, 18].includes(shirt)) return "Props";
+  if ([2, 16].includes(shirt)) return "Hookers";
+  if ([4, 5, 19].includes(shirt)) return "Locks";
+  if ([6, 7, 8, 20].includes(shirt)) return "Back row";
+  if ([9, 21].includes(shirt)) return "Scrum-halves";
+  if (shirt === 10) return "Fly-halves";
+  if ([12, 13, 22].includes(shirt)) return "Centres";
+  return "Back three";
+}
+
+/** Position label for a shirt number (1–23). */
+export function labelForShirt(shirt: number): string {
+  return (
+    STARTING.find((slot) => slot.number === shirt)?.label ??
+    BENCH.find((slot) => slot.number === shirt)?.label ??
+    ""
+  );
+}
+
+/** The positional group for a free-text position, e.g. "Openside flanker" → Back row. */
+export function groupForPosition(position: string): PositionGroup {
+  const text = position.toLowerCase();
+  if (/prop/.test(text)) return "Props";
+  if (/hooker/.test(text)) return "Hookers";
+  if (/lock|second row/.test(text)) return "Locks";
+  if (/flanker|number 8|no\. ?8|back row/.test(text)) return "Back row";
+  if (/scrum/.test(text)) return "Scrum-halves";
+  if (/fly|stand-off/.test(text)) return "Fly-halves";
+  if (/centre/.test(text)) return "Centres";
+  return "Back three";
+}

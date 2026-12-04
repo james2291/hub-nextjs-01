@@ -4,6 +4,22 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 (`design/oval-hub-handoff/` is now `docs/design/HANDOFF.md`, the shadcn UI kit and
 `src/lib/link.tsx` were removed on 16 Nov 2026).
 
+## 4 Dec 2026 (evening): Top 20s, Squad filters, rankings under the table
+
+- **Competition → Stats** now has three views: **Top 20s**, **Team stats** and **Player stats**
+  (`?view=`). Top 20s is one card per stat (16, tries to 50:22 kicks): the leader, ranks 2–10 and
+  "View all 20", as season totals or per 80 minutes (240 minutes minimum). Clubs are real; players
+  and numbers are demo (`src/data/leaders.ts`, unit tested). Team stats and Player stats are
+  placeholders until the stats feeds.
+- **Competition → Table:** club rankings and season totals moved here, directly under the table
+  (`competition/club-rankings.tsx`).
+- **Team → Squad:** the Roster view is now **Squad**: the whole demo squad with position, age,
+  appearances and minutes (from the demo team sheets) and current shirt, filtered by position
+  group and age band, with a count and average age.
+- **Player → Overview:** recent matches show placeholder minutes (a bar and minutes, or "Not in
+  23"), from the demo team sheets for Harlequins players and seeded for others, until team sheets
+  are in the feeds.
+
 ## 4 Dec 2026 (later): cohesion totals, normalised map, match Feeds
 
 - **Cohesion Selector:** each positional unit now shows the **total** matches the whole unit
