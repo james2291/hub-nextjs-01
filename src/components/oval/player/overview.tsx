@@ -53,9 +53,14 @@ export function PlayerOverview({ slug }: { slug: string }) {
   if (!player) return null;
   const club = getClub(player.teamId);
   const peer = peerOf(player);
+  // The player's last six matches in the 23; matches they weren't selected for are left out.
   const recent = club
     ? getFixtures({ club: club.slug })
         .filter((fixture) => fixture.scored)
+        .map((fixture) => ({ fixture, mins: demoMinutes(player, fixture.id) }))
+        .filter(
+          (item): item is { fixture: typeof item.fixture; mins: number } => item.mins !== null,
+        )
         .slice(0, 6)
     : [];
 
@@ -77,7 +82,7 @@ export function PlayerOverview({ slug }: { slug: string }) {
         <Section
           span={8}
           minWidth={600}
-          title={club ? `${possessive(club.name)} recent matches` : "Recent matches"}
+          title={`${possessive(player.name)} recent matches`}
           meta={<PanelLink href={`/players/${slug}/fixtures`}>Fixture Card</PanelLink>}
         >
           <div className="grid h-[30px] grid-cols-[70px_minmax(0,1.1fr)_minmax(0,1.2fr)_20px_56px_110px] items-center gap-2.5 border-b border-line2 px-4 text-[11px] font-medium text-mute">
@@ -89,8 +94,7 @@ export function PlayerOverview({ slug }: { slug: string }) {
             <span className="text-right">Minutes</span>
           </div>
           {club &&
-            recent.map((fixture) => {
-              const mins = demoMinutes(player, fixture.id);
+            recent.map(({ fixture, mins }) => {
               return (
                 <NextLink
                   key={fixture.id}
@@ -110,19 +114,13 @@ export function PlayerOverview({ slug }: { slug: string }) {
                     {fixture.home.score}–{fixture.away.score}
                   </span>
                   <span className="flex items-center justify-end gap-2">
-                    {mins === null ? (
-                      <span className="text-faint">Not in 23</span>
-                    ) : (
-                      <>
-                        <span className="relative h-1.5 w-12 bg-line2" aria-hidden="true">
-                          <span
-                            className="absolute inset-y-0 left-0 bg-win"
-                            style={{ width: `${(mins / 80) * 100}%` }}
-                          />
-                        </span>
-                        <span className="w-7 text-right tabular-nums">{mins}&apos;</span>
-                      </>
-                    )}
+                    <span className="relative h-1.5 w-12 bg-line2" aria-hidden="true">
+                      <span
+                        className="absolute inset-y-0 left-0 bg-win"
+                        style={{ width: `${(mins / 80) * 100}%` }}
+                      />
+                    </span>
+                    <span className="w-7 text-right tabular-nums">{mins}&apos;</span>
                   </span>
                 </NextLink>
               );
