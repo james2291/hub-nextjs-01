@@ -4,6 +4,24 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 (`design/oval-hub-handoff/` is now `docs/design/HANDOFF.md`, the shadcn UI kit and
 `src/lib/link.tsx` were removed on 16 Nov 2026).
 
+## 4 Dec 2026: Cohesion Selector, past lineups, upright pitches, no Downloads
+
+- **Team → Squad** has three views. **Cohesion Selector** (was Selection): pick the matchday 23
+  on the pitch, with replacements below; on the right, each positional unit (front row, second
+  row, back row, half-backs, midfield, back three, spine) with how often the picked players
+  started together in the last 10 matches and the minutes they shared (`src/lib/cohesion.ts`,
+  unit tested). **Past lineups**: shirts 1–23 down the side, the last 5 or 10 matches across
+  (opponent, venue, date, score, result), each cell the player with a bar for minutes. Fixtures are
+  real; team sheets are demo, for Harlequins only (`src/data/squads.ts`). **Roster** as before.
+- **Match Stats:** the try & kick map is back, on an upright pitch (home attacking up) with the
+  team, event and half filters beside it.
+- **Player Stats → Season heatmap:** upright pitch with Carry, Tackle, Kick and Pass toggles;
+  each 10 m band shaded by its share of that action with a bar and percentage, plus the season
+  count and busiest zone. Illustrative, shaped by position and action.
+- **Top bar:** Downloads removed. Files are on Competition → Feeds and each Match Centre.
+- Fixed: absolutely positioned screen-reader labels inside a scrolling table could widen the
+  page; the scroll box is now positioned.
+
 ## 16 Nov 2026: match Stats map removed, player heatmap as pitch zones
 
 - Match Stats no longer has the try & kick map (or its team / event / half filters). The match

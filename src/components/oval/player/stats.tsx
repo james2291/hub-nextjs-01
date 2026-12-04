@@ -164,8 +164,8 @@ export function PlayerStats({ slug }: { slug: string }) {
         <div className="p-4">
           <ZoneMap slug={player.id} position={player.position} name={player.name} />
           <p className="mt-3 text-xs text-mute">
-            Illustrative, shaped by position. Where {player.name} touches the ball needs x/y event
-            data from the Hub API.
+            Illustrative, shaped by position and action. Where {player.name} carries, tackles, kicks
+            and passes needs x/y event data from the Hub API.
           </p>
         </div>
       </Section>

@@ -1,7 +1,7 @@
 "use client";
 
 // App shell (HANDOFF.md section 2): 200px dark sidebar, 48px top bar with breadcrumbs, search,
-// Downloads and Pin. Rendered once by app/layout.tsx with data from src/server/shell.ts.
+// and Pin. (Downloads were removed: files are on Competition → Feeds and each Match Centre.) Rendered once by app/layout.tsx with data from src/server/shell.ts.
 import { Menu, Pin, PinOff, Search, X } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
@@ -138,12 +138,6 @@ export function AppShell({ data, children }: { data: ShellData; children: ReactN
                 >
                   <Search className="size-4" />
                 </Button>
-                <NextLink
-                  href={data.downloadsHref}
-                  className="flex h-[30px] items-center gap-2 rounded-[3px] border border-line bg-panel px-2.5 font-medium text-ink hover:bg-subtle"
-                >
-                  Downloads <span className="font-mono text-xs font-medium text-mute">3</span>
-                </NextLink>
                 <PinButton
                   pathname={pathname}
                   label={

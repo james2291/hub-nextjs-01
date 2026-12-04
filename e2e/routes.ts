@@ -31,4 +31,6 @@ export const CORE_ROUTES = [
   "/competitions/gallagher-prem/table",
   "/players/marcus-smith",
   "/matches/289001",
+  "/matches/289001/stats",
+  "/teams/harlequins/squad",
 ];
