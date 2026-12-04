@@ -16,6 +16,9 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 - **Team → Squad:** the Roster view is now **Squad**: the whole demo squad with position, age,
   appearances and minutes (from the demo team sheets) and current shirt, filtered by position
   group and age band, with a count and average age.
+- **Player → Overview:** recent matches show placeholder minutes (a bar and minutes, or "Not in
+  23"), from the demo team sheets for Harlequins players and seeded for others, until team sheets
+  are in the feeds.
 
 ## 4 Dec 2026 (later): cohesion totals, normalised map, match Feeds
 
