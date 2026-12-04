@@ -26,7 +26,6 @@ export type ShellData = {
   pins: Array<{ id: string; path: string; label: string; order: number }>;
   /** Path segment → display name, for breadcrumbs. */
   names: Record<string, string>;
-  downloadsHref: string;
 };
 
 /** "Exeter Chiefs" → "Exeter": the place part of a club name. */
@@ -82,7 +81,6 @@ export function getShellData(): Omit<ShellData, "pins"> {
     nextOpponentSlug: opponent?.slug ?? null,
     clubSlug: club,
     names,
-    downloadsHref: "/competitions/gallagher-prem/feeds",
   };
 }
 

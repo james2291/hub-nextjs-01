@@ -1,9 +1,18 @@
-// Server wrapper for the Squad tab: the club's next fixture (hub clock) and demo roster.
+// Server wrapper for the Squad tab: the club's next fixture and last ten played fixtures (hub
+// clock, real feeds), demo team sheets for those fixtures, and the demo roster.
 import { TeamSquad, type SquadPlayer } from "@/components/oval/team/squad";
 import { players } from "@/data/hub";
-import { hubNow } from "@/lib/now";
+import {
+  generateLineup,
+  hasDemoSquad,
+  lineupMatch,
+  squadPool,
+  type Lineup,
+  type LineupMatch,
+} from "@/data/squads";
+import { hubNow, isPlayed } from "@/lib/now";
 import { opponentOf, ukDate, type Fixture } from "@/lib/rugby";
-import { getClub, getNextFixture } from "@/server/feeds";
+import { getClub, getFixtures, getNextFixture } from "@/server/feeds";
 
 /** Team sheets are due at 12:00 UK two days before kick-off. */
 function sheetDue(fixture: Fixture): string {
@@ -14,7 +23,8 @@ function sheetDue(fixture: Fixture): string {
 export function TeamSquadPage({ slug }: { slug: string }) {
   const club = getClub(slug);
   if (!club) return null;
-  const next = getNextFixture(slug, hubNow());
+  const now = hubNow();
+  const next = getNextFixture(slug, now);
   const opponent = next ? opponentOf(next, slug) : null;
   const roster: SquadPlayer[] = players
     .filter((player) => player.teamId === slug)
@@ -28,12 +38,31 @@ export function TeamSquadPage({ slug }: { slug: string }) {
         ? { value: player.stats[0].value, label: player.stats[0].label }
         : null,
     }));
+
+  const recent: Array<{ match: LineupMatch; lineup: Lineup }> = [];
+  if (hasDemoSquad(slug)) {
+    const played = getFixtures({ club: slug })
+      .filter((fixture) => fixture.scored && isPlayed(fixture.dateTime, now))
+      .sort((a, b) => b.dateTime.localeCompare(a.dateTime))
+      .slice(0, 10);
+    for (const fixture of played) {
+      const match = lineupMatch(fixture, slug);
+      const lineup = generateLineup(fixture.id, slug);
+      if (match && lineup) recent.push({ match, lineup });
+    }
+  }
+  const pool = hasDemoSquad(slug)
+    ? squadPool(slug)
+    : roster.map((player) => ({ name: player.name, id: player.id }));
+
   return (
     <TeamSquad
       clubName={club.name}
       fixtureLabel={next && opponent ? `${next.round} v ${opponent.name}` : null}
       sheetDue={next ? sheetDue(next) : null}
       players={roster}
+      pool={pool}
+      recent={recent}
     />
   );
 }

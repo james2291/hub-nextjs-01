@@ -93,6 +93,7 @@
   --color-compare-soft: var(--compare-soft);
   --color-disabled: var(--disabled);
   --color-away: var(--away);
+  --color-away-ink: var(--away-ink);
   --color-club-soft: var(--club-soft);
   --color-club-strong: var(--club-strong);
   --color-club-on-dark: var(--club-on-dark);
@@ -132,7 +133,8 @@
   --compare: #a8a8a0; /* bars for the comparison / other side */
   --compare-soft: #d4d4ce; /* lighter comparison fill, inactive markers */
   --disabled: #b8b8b2; /* disabled primary button */
-  --away: #c99a06; /* away side in match stats and maps */
+  --away: #c99a06; /* away side in match stats and maps (fills) */
+  --away-ink: #846400; /* away side as text on white (4.5:1+) */
   --club-soft: #fce8eb; /* selected row in search */
   --club-strong: #9e0b23; /* text on club-soft */
   --club-on-dark: #f28b9b; /* club accent on the dark video panel */
