@@ -4,14 +4,17 @@
 import { TeamSquad, type SquadPlayer } from "@/components/oval/team/squad";
 import { players } from "@/data/hub";
 import {
+  demoAge,
   generateLineup,
   hasDemoSquad,
   lineupMatch,
+  primaryShirt,
   squadPool,
   type Lineup,
   type LineupMatch,
 } from "@/data/squads";
 import { hubNow, isPlayed } from "@/lib/now";
+import { groupForPosition, groupForShirt, labelForShirt } from "@/lib/positions";
 import { opponentOf, ukDate, type Fixture } from "@/lib/rugby";
 import { getClub, getFixtures, getNextFixture } from "@/server/feeds";
 
@@ -27,19 +30,6 @@ export function TeamSquadPage({ slug }: { slug: string }) {
   const now = hubNow();
   const next = getNextFixture(slug, now);
   const opponent = next ? opponentOf(next, slug) : null;
-  const roster: SquadPlayer[] = players
-    .filter((player) => player.teamId === slug)
-    .map((player) => ({
-      id: player.id,
-      name: player.name,
-      position: player.position,
-      apps: player.apps,
-      mins: player.mins,
-      headline: player.stats[0]
-        ? { value: player.stats[0].value, label: player.stats[0].label }
-        : null,
-    }));
-
   const history: Array<{ match: LineupMatch; lineup: Lineup }> = [];
   if (hasDemoSquad(slug)) {
     const played = getFixtures({ club: slug })
@@ -51,9 +41,42 @@ export function TeamSquadPage({ slug }: { slug: string }) {
       if (match && lineup) history.push({ match, lineup });
     }
   }
+  const hubPlayers = players.filter((player) => player.teamId === slug);
+
+  // Demo squad: the whole pool, with apps and minutes counted from the demo team sheets. Without a
+  // demo squad, the Hub's players for the club.
+  let roster: SquadPlayer[];
+  if (hasDemoSquad(slug)) {
+    roster = squadPool(slug).map((member) => {
+      const hub = hubPlayers.find((player) => player.id === member.id);
+      const shirt = primaryShirt(slug, member.name) ?? 23;
+      const played = history.flatMap(({ lineup }) =>
+        Object.values(lineup).filter((entry) => entry.name === member.name && entry.mins > 0),
+      );
+      return {
+        id: member.id ?? null,
+        name: member.name,
+        position: labelForShirt(shirt),
+        group: groupForShirt(shirt),
+        age: hub?.age ?? demoAge(member.name),
+        apps: played.length,
+        mins: played.reduce((sum, entry) => sum + entry.mins, 0),
+      };
+    });
+  } else {
+    roster = hubPlayers.map((player) => ({
+      id: player.id,
+      name: player.name,
+      position: player.position,
+      group: groupForPosition(player.position),
+      age: player.age,
+      apps: player.apps,
+      mins: player.mins,
+    }));
+  }
   const pool = hasDemoSquad(slug)
     ? squadPool(slug)
-    : roster.map((player) => ({ name: player.name, id: player.id }));
+    : roster.map((player) => ({ name: player.name, ...(player.id ? { id: player.id } : {}) }));
 
   return (
     <TeamSquad

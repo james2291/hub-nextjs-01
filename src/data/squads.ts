@@ -52,6 +52,27 @@ export function squadPool(clubSlug: string): SquadMember[] {
   return [...seen.values()];
 }
 
+/**
+ * The shirt a player is first choice for (1–15), else the first shirt they cover, in shirt order.
+ * Null when the player isn't in the pool.
+ */
+export function primaryShirt(clubSlug: string, name: string): number | null {
+  const pool = POOLS[clubSlug] ?? {};
+  const shirts = Object.keys(pool)
+    .map(Number)
+    .sort((a, b) => a - b);
+  const starter = shirts.find((shirt) => shirt <= 15 && pool[shirt]?.[0]?.name === name);
+  if (starter) return starter;
+  return shirts.find((shirt) => pool[shirt]?.some((member) => member.name === name)) ?? null;
+}
+
+/** Demo age (20–34), stable per player. */
+export function demoAge(name: string): number {
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return 20 + Math.floor(seeded(hash)() * 15);
+}
+
 export type LineupMatch = {
   id: number;
   opponent: { name: string; shortName: string; code: string; colour: string; onColour: string };
