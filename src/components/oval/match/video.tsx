@@ -148,7 +148,7 @@ export function MatchVideo({ fixture, season }: { fixture: Fixture; season: stri
             <div className="flex justify-between">
               <h2 className="text-[13px] font-semibold">Files & feeds</h2>
               <NextLink
-                href={`/competitions/${fixture.competition.slug}/feeds`}
+                href={`/matches/${fixture.id}/feeds`}
                 className="text-xs text-mute hover:underline"
               >
                 All feeds

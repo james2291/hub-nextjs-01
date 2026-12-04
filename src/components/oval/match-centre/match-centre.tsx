@@ -2,11 +2,10 @@
 
 // Match Centre for one fixture (Match → Match Centre tab). Score and match facts are in the match
 // header above, from the fixtures feed; these views read the Hub's v2 routes
-// (docs/openapi.yaml matches/{matchId}/stats, lineups, player-stats, live-xml), the same RugbyViz
-// widgets the v2 Match Centre used. The fixture's Live XML and event files download from here.
-import { Download } from "lucide-react";
+// (docs/openapi.yaml matches/{matchId}/stats, lineups, player-stats), the same RugbyViz widgets
+// the v2 Match Centre used. Live XML and the event files are on the match's Feeds tab.
+import NextLink from "next/link";
 
-import { LiveXmlPanel } from "@/components/oval/match-centre/live-xml";
 import { UpstreamView } from "@/components/oval/match-centre/upstream-view";
 import type { Fixture } from "@/lib/rugby";
 import { useUrlState } from "@/lib/url-state";
@@ -18,7 +17,6 @@ const VIEWS = [
   { key: "kicking", label: "Kicking" },
   { key: "quarters", label: "Quarters" },
   { key: "players", label: "Player data" },
-  { key: "live-xml", label: "Live XML" },
 ] as const;
 type View = (typeof VIEWS)[number]["key"];
 
@@ -30,24 +28,6 @@ function viewUrl(matchId: number, view: View): string {
   if (view === "quarters") return `${base}/stats?widget=quarters`;
   return `${base}/player-stats`;
 }
-
-const DOWNLOADS = [
-  {
-    label: "Live XML",
-    href: (id: number) => `/api/v1/matches/${id}/live-xml?download=1`,
-    primary: true,
-  },
-  {
-    label: "Event XML",
-    href: (id: number) => `/api/v1/matches/${id}/download/xml?download=1`,
-    primary: false,
-  },
-  {
-    label: "Event CSV",
-    href: (id: number) => `/api/v1/matches/${id}/download/csv?download=1`,
-    primary: false,
-  },
-];
 
 export function FixtureMatchCentre({ fixture, played }: { fixture: Fixture; played: boolean }) {
   const [view, setView] = useUrlState<View>(
@@ -63,25 +43,15 @@ export function FixtureMatchCentre({ fixture, played }: { fixture: Fixture; play
         <div className="min-w-0">
           <h2 className="text-[19px] font-semibold leading-none">Match Centre</h2>
           <p className="mt-1 text-[13px] text-mute">
-            Stats, lineups, kicking, quarters, player data and the Live XML feed for this fixture.
+            Stats, lineups, kicking, quarters and player data for this fixture.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {DOWNLOADS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href(fixture.id)}
-              className={cn(
-                "inline-flex h-[30px] items-center gap-1.5 rounded-[3px] px-3 text-[13px] font-medium",
-                item.primary
-                  ? "bg-ink text-white hover:bg-ink/88"
-                  : "border border-line bg-panel hover:bg-subtle",
-              )}
-            >
-              <Download className="size-3.5" /> {item.label}
-            </a>
-          ))}
-        </div>
+        <NextLink
+          href={`/matches/${fixture.id}/feeds`}
+          className="inline-flex h-[30px] items-center rounded-[3px] border border-line bg-panel px-3 text-[13px] font-medium hover:bg-subtle"
+        >
+          Live XML and event files: Feeds
+        </NextLink>
       </div>
 
       <section
@@ -112,12 +82,10 @@ export function FixtureMatchCentre({ fixture, played }: { fixture: Fixture; play
           ))}
         </div>
         <div role="tabpanel" aria-label={current.label} className="p-4">
-          {view === "live-xml" ? (
-            <LiveXmlPanel matchId={fixture.id} />
-          ) : !played ? (
+          {!played ? (
             <div className="rounded border border-line2 px-4 py-6 text-center text-[13px] text-mute">
-              Not played yet. Match data appears once the match has been played; Live XML is
-              available from kick-off.
+              Not played yet. Match data appears once the match has been played; Live XML is on the
+              Feeds tab from kick-off.
             </div>
           ) : (
             <UpstreamView key={view} url={viewUrl(fixture.id, view)} />

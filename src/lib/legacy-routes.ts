@@ -10,7 +10,9 @@ const LEGACY_TABS: Record<EntityKind, Record<string, string>> = {
     "match-room": "",
     "fixture-card": "fixtures",
     "video-centre": "fixtures",
-    "live-xml": "feeds",
+    "live-xml": "fixtures",
+    // Feeds moved to each match (/matches/{id}/feeds) on 4 Dec 2026.
+    feeds: "fixtures",
     players: "people",
     reports: "stats",
     competitions: "",
@@ -51,7 +53,7 @@ const LEGACY_MATCH_TABS: Record<string, string> = {
   lineups: "",
   "player-data": "match-centre",
   reports: "video",
-  "files-feeds": "video",
+  "files-feeds": "feeds",
 };
 
 const BASES: Record<string, EntityKind> = {

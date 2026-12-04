@@ -1,7 +1,7 @@
 # Oval Hub
 
 Rugby analysis hub for club analysts: competitions, teams, players, referees and matches, with
-Fixture Cards, a per-match Match Centre, Live XML and event files. **Next.js 16 App Router**,
+Fixture Cards, a per-match Match Centre, and Live XML and event files on each match's Feeds tab. **Next.js 16 App Router**,
 React 19, Tailwind 4, React Query, zod.
 
 This is a proof of concept handed over for production. Real 2025/26 RugbyViz feeds drive the

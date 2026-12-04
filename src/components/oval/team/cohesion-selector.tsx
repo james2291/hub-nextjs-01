@@ -1,8 +1,9 @@
 "use client";
 
 // Cohesion Selector: pick the matchday 23 on the pitch (left); on the right, each positional unit
-// of the selection with how often those players have started together in the recent matches and
-// the minutes they shared. Demo team sheets until the feed exists.
+// of the selection with the total matches the whole unit has started together, the average per
+// pair of its players, and the minutes they shared, over every played match. Demo team sheets
+// until the feed exists.
 import { cohesion } from "@/lib/cohesion";
 import type { Lineup, SquadMember } from "@/data/squads";
 import { BENCH, STARTING } from "@/lib/positions";
@@ -153,7 +154,7 @@ export function CohesionSelector({
       <section className="min-w-0 rounded border border-line bg-panel">
         <div className="flex min-h-10 items-center justify-between gap-3 border-b border-line2 px-4 py-2">
           <h2 className="text-[13px] font-semibold">Cohesion by positional group</h2>
-          <span className="text-xs text-mute">Last {lineups.length} matches</span>
+          <span className="text-xs text-mute">{lineups.length} played matches</span>
         </div>
         {lineups.length === 0 ? (
           <p className="px-4 py-6 text-mute">
@@ -162,45 +163,49 @@ export function CohesionSelector({
         ) : (
           units.map((item) => {
             const complete = item.names.every((name) => name !== null);
+            const pct = (value: number) => `${item.matches ? (value / item.matches) * 100 : 0}%`;
             return (
               <div key={item.unit.name} className="border-b border-line2 px-4 py-3 last:border-b-0">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-semibold">
+                  <span className="min-w-0 font-semibold">
                     {item.unit.name}
                     <span className="ml-2 font-mono text-[11px] font-normal text-faint">
                       {item.unit.shirts.join(" · ")}
                     </span>
                   </span>
-                  <span
-                    className={cn(
-                      "font-semibold tabular-nums",
-                      !complete
-                        ? "text-faint"
-                        : item.score >= 60
-                          ? "text-win"
-                          : item.score < 30
-                            ? "text-amber"
-                            : "text-ink",
+                  <span className="shrink-0 text-right tabular-nums">
+                    {complete ? (
+                      <>
+                        <span className="font-semibold">{item.total}</span>
+                        <span className="text-xs text-mute"> total · </span>
+                        <span className="font-semibold">{item.pairAverage}</span>
+                        <span className="text-xs text-mute"> avg</span>
+                      </>
+                    ) : (
+                      <span className="text-faint">–</span>
                     )}
-                  >
-                    {complete ? `${item.score}%` : "–"}
                   </span>
                 </div>
                 <div className="mt-0.5 truncate text-xs text-mute">
                   {item.names.map((name) => name ?? "Open").join(", ")}
                 </div>
-                <div className="relative mt-2 h-2 bg-line2">
-                  <span
-                    className={cn(
-                      "absolute inset-y-0 left-0",
-                      item.score >= 60 ? "bg-win" : item.score < 30 ? "bg-amber" : "bg-compare",
-                    )}
-                    style={{ width: `${complete ? item.score : 0}%` }}
-                  />
+                <div className="relative mt-2 h-2 bg-line2" aria-hidden="true">
+                  {complete && (
+                    <>
+                      <span
+                        className="absolute inset-y-0 left-0 bg-compare"
+                        style={{ width: pct(item.total) }}
+                      />
+                      <span
+                        className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-ink"
+                        style={{ left: pct(item.pairAverage) }}
+                      />
+                    </>
+                  )}
                 </div>
                 <div className="mt-1 text-[11px] text-mute">
                   {complete
-                    ? `Started together ${item.startsTogether} of ${item.matches} · ${item.minutesTogether.toLocaleString("en-GB")} min together`
+                    ? `${item.total} of ${item.matches} matches started together · average ${item.pairAverage} per pair · ${item.minutesTogether.toLocaleString("en-GB")} min together`
                     : "Pick every shirt in the unit to see its cohesion"}
                 </div>
               </div>
@@ -209,13 +214,10 @@ export function CohesionSelector({
         )}
         <div className="flex flex-wrap gap-4 border-t border-line2 px-4 py-2.5 text-xs text-mute">
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-3.5 bg-win" /> 60%+
+            <span className="h-2 w-3.5 bg-compare" /> Total: whole unit started together
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-3.5 bg-compare" /> 30–59%
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-3.5 bg-amber" /> Under 30%
+            <span className="h-3 w-0.5 bg-ink" /> Average: matches started per pair of players
           </span>
         </div>
       </section>

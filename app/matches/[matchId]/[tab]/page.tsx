@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { FixtureMatchCentre } from "@/components/oval/match-centre/match-centre";
+import { MatchFeeds } from "@/components/oval/match/feeds";
 import { MatchStats } from "@/components/oval/match/stats";
 import { MatchVideo } from "@/components/oval/match/video";
 import { isPlayed } from "@/lib/now";
@@ -20,5 +21,6 @@ export default async function MatchTabPage({
   }
   if (tab === "video") return <MatchVideo fixture={fixture} season={SEASON.key} />;
   if (tab === "stats") return <MatchStats fixture={fixture} played={isPlayed(fixture.dateTime)} />;
+  if (tab === "feeds") return <MatchFeeds fixture={fixture} played={isPlayed(fixture.dateTime)} />;
   notFound();
 }

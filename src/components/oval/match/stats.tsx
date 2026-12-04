@@ -4,9 +4,12 @@
 
 // Match Stats, laid out like the Player Stats page: a profile of measures with bars (home side
 // against the away side's marker), a scoring summary with the event list, then the try & kick map
-// on an upright pitch (home attacking up) with team / event / half filters beside it.
+// on an upright pitch with team / event / half filters beside it. Both teams share one normalised
+// frame: each attacks up, so their maps can be compared directly.
 // ILLUSTRATIVE: locations are seeded per match until the Hub API sends x/y coordinates.
-// Event coordinates: x runs along the pitch (0 = home try line, 100 = away try line), y across it.
+// Normalised coordinates: x runs along the pitch from the team's own try line (0) to the try line it
+// attacks (100), y across it. Real x/y from the feed must be flipped for the side attacking the
+// other way in each half before plotting.
 import { useMemo, useState } from "react";
 
 import { DataNote, PanelGrid, Section } from "@/components/oval/primitives";
@@ -33,7 +36,6 @@ function events(fixture: Fixture): MapEvent[] {
   const list: MapEvent[] = [];
   let id = 0;
   for (const side of ["home", "away"] as const) {
-    const attackRight = side === "home";
     // Counts follow the real score: about one try per 7 points, a conversion attempt per try plus a
     // penalty attempt or two. Positions are illustrative.
     const score = fixture[side].score ?? 0;
@@ -45,7 +47,7 @@ function events(fixture: Fixture): MapEvent[] {
         minute: 2 + Math.floor(random() * 78),
         side,
         kind: "Try",
-        x: attackRight ? 95 : 5,
+        x: 95,
         y: 15 + random() * 70,
       });
     for (let i = 0; i < tries + penalties; i += 1)
@@ -54,20 +56,20 @@ function events(fixture: Fixture): MapEvent[] {
         minute: 2 + Math.floor(random() * 78),
         side,
         kind: "Kick",
-        x: attackRight ? 55 + random() * 30 : 15 + random() * 30,
+        x: 55 + random() * 30,
         y: 15 + random() * 70,
         made: i < tries ? random() > 0.15 : true,
       });
     const breaks = Math.max(1, Math.round(tries * 0.8));
     for (let i = 0; i < breaks; i += 1) {
-      const start = attackRight ? 20 + random() * 40 : 40 + random() * 40;
+      const start = 20 + random() * 40;
       list.push({
         id: id++,
         minute: 2 + Math.floor(random() * 78),
         side,
         kind: "Line break",
         x: start,
-        x2: attackRight ? start + 15 + random() * 30 : start - 15 - random() * 30,
+        x2: start + 15 + random() * 30,
         y: 15 + random() * 70,
       });
     }
@@ -248,8 +250,8 @@ export function MatchStats({ fixture, played }: { fixture: Fixture; played: bool
         <div className="grid gap-5 p-4 md:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
           <div className="mx-auto w-full max-w-[400px]">
             <div className="mb-1 flex justify-between text-[11px] text-mute">
-              <span>{club("away").shortName} try line</span>
-              <span>{club("home").shortName} attack ↑</span>
+              <span>Opposition try line</span>
+              <span>Both teams attack ↑</span>
             </div>
             <div className="relative aspect-[70/112] w-full overflow-hidden rounded-[2px] bg-pitch">
               {Array.from({ length: 10 }, (_, index) => (
@@ -334,7 +336,7 @@ export function MatchStats({ fixture, played }: { fixture: Fixture; played: bool
                 );
               })}
             </div>
-            <div className="mt-1 text-[11px] text-mute">{club("home").shortName} try line</div>
+            <div className="mt-1 text-[11px] text-mute">Own try line</div>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -385,8 +387,9 @@ export function MatchStats({ fixture, played }: { fixture: Fixture; played: bool
               <span>◆ Kick at goal made · ◇ missed</span>
               <span>│ Line break, start to finish</span>
               <span>
-                <span className="text-club">{club("home").shortName}</span> attack up ·{" "}
-                <span className="text-away-ink">{club("away").shortName}</span> attack down
+                <span className="text-club">{club("home").shortName}</span> ·{" "}
+                <span className="text-away-ink">{club("away").shortName}</span>, both drawn
+                attacking up (normalised)
               </span>
             </div>
           </div>

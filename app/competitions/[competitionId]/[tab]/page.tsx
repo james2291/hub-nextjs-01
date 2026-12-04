@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
 import { entityHref, entityTabLabel, isEntityTab } from "@/components/oval/entity-navigation";
-import { CompetitionFeeds } from "@/components/oval/competition/feeds";
 import { CompetitionPeople } from "@/components/oval/competition/people";
 import { CompetitionStats } from "@/components/oval/competition/stats";
 import { CompetitionTable } from "@/components/oval/competition/table";
@@ -42,6 +41,5 @@ export default async function CompetitionTabPage({
   if (tab === "fixtures") return <EntityFixtureCard kind="competition" id={competitionId} />;
   if (tab === "table") return <CompetitionTable slug={competitionId} />;
   if (tab === "people") return <CompetitionPeople slug={competitionId} />;
-  if (tab === "stats") return <CompetitionStats slug={competitionId} />;
-  return <CompetitionFeeds slug={competitionId} />;
+  return <CompetitionStats slug={competitionId} />;
 }

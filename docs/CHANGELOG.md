@@ -4,6 +4,21 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 (`design/oval-hub-handoff/` is now `docs/design/HANDOFF.md`, the shadcn UI kit and
 `src/lib/link.tsx` were removed on 16 Nov 2026).
 
+## 4 Dec 2026 (later): cohesion totals, normalised map, match Feeds
+
+- **Cohesion Selector:** each positional unit now shows the **total** matches the whole unit
+  started together and the **average** per pair of its players, over every played match this
+  season (was a percentage of the last 10). The bar is the total out of matches played, with a
+  tick at the pair average. Past lineups still shows the last 5 or 10.
+- **Match Stats → Try & kick map:** both teams are drawn in one normalised frame, attacking up
+  (own try line at the bottom), instead of facing each other.
+- **Match → Feeds** (new tab beside Stats): Live XML, event XML/CSV, the match video and this
+  match's exports. **Competition → Feeds removed**; `/competitions/{id}/feeds` and `/live-xml`
+  redirect to Fixtures.
+- **Match Centre:** the Live XML view is removed; a link goes to the match Feeds tab, and an old
+  `?view=live-xml` link opens Summary.
+- **Player header:** "Send clips to player" removed.
+
 ## 4 Dec 2026: Cohesion Selector, past lineups, upright pitches, no Downloads
 
 - **Team → Squad** has three views. **Cohesion Selector** (was Selection): pick the matchday 23
@@ -18,7 +33,8 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 - **Player Stats → Season heatmap:** upright pitch with Carry, Tackle, Kick and Pass toggles;
   each 10 m band shaded by its share of that action with a bar and percentage, plus the season
   count and busiest zone. Illustrative, shaped by position and action.
-- **Top bar:** Downloads removed. Files are on Competition → Feeds and each Match Centre.
+- **Top bar:** Downloads removed. Files were then on Competition → Feeds and each Match Centre
+  (moved to the match Feeds tab later the same day).
 - Fixed: absolutely positioned screen-reader labels inside a scrolling table could widen the
   page; the scroll box is now positioned.
 

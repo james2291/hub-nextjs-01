@@ -12,7 +12,6 @@ export const KEY_ROUTES = [
   "/competitions/gallagher-prem/table",
   "/competitions/gallagher-prem/people",
   "/competitions/gallagher-prem/stats",
-  "/competitions/gallagher-prem/feeds",
   "/referees/christophe-ridley",
   "/referees/christophe-ridley/fixtures",
   "/players/marcus-smith",
@@ -21,6 +20,7 @@ export const KEY_ROUTES = [
   "/matches/289001/match-centre",
   "/matches/289001/video",
   "/matches/289001/stats",
+  "/matches/289001/feeds",
   "/matches/289015",
 ];
 

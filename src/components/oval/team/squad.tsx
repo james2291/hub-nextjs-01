@@ -1,7 +1,7 @@
 "use client";
 
 // Team Squad: three views. Cohesion Selector picks the matchday 23 on the pitch and shows each
-// positional unit's cohesion (starts and minutes together in recent matches); Past lineups shows
+// positional unit's cohesion (matches started together across every played match); Past lineups shows
 // shirts 1–23 for the last 5 or 10 matches; Roster lists the Hub's players. Fixtures are real;
 // team sheets and players are demo data until the feeds have them. Player availability is out of
 // scope and not shown.
@@ -48,6 +48,7 @@ export function TeamSquad({
   players,
   pool,
   recent,
+  lineups,
 }: {
   clubName: string;
   fixtureLabel: string | null;
@@ -55,6 +56,8 @@ export function TeamSquad({
   players: SquadPlayer[];
   pool: SquadMember[];
   recent: Array<{ match: LineupMatch; lineup: Lineup }>;
+  /** Every played match's team sheet, newest first, for cohesion. */
+  lineups: Lineup[];
 }) {
   const [view, setView] = useState<View>("cohesion");
   // Start from the last team sheet; without one, place the Hub's players by position.
@@ -126,7 +129,7 @@ export function TeamSquad({
       {view === "cohesion" ? (
         <CohesionSelector
           pool={pool}
-          lineups={recent.map((item) => item.lineup)}
+          lineups={lineups}
           sheet={sheet}
           selected={selected}
           onSelect={setSelected}

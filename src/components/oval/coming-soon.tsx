@@ -44,5 +44,4 @@ export const ACTION_NEEDS: Record<string, string> = {
   "Competition report": "the reports API",
   "Compare referees": "the officiating feed",
   Compare: "the player stats feed",
-  "Send clips to player": "the clip feed",
 };

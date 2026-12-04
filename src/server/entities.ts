@@ -133,7 +133,7 @@ export function playerHeader(slug: string): EntityHeaderData | undefined {
     title: player.name,
     crest: { code: initials(player.name), colour: "#18181B", onColour: "#FFFFFF", round: true },
     meta: parts.join(" · "),
-    actions: ["Compare", "Send clips to player"],
+    actions: ["Compare"],
   };
 }
 
