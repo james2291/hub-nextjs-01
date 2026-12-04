@@ -135,3 +135,27 @@ export function generateLineup(fixtureId: number, clubSlug: string): Lineup | nu
   }
   return lineup;
 }
+
+/**
+ * TEMPORARY HOLD: placeholder minutes until team sheets are in the feeds. From the demo team sheet
+ * where the player is on it (Harlequins), otherwise seeded per player and match. Null = not in
+ * the 23.
+ */
+export function demoMinutes(
+  player: { id: string; name: string; teamId: string },
+  fixtureId: number,
+): number | null {
+  const lineup = generateLineup(fixtureId, player.teamId);
+  if (lineup) {
+    const entry = Object.values(lineup).find((item) => item.name === player.name);
+    return entry ? entry.mins : null;
+  }
+  let hash = fixtureId;
+  for (const char of player.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  const random = seeded(hash);
+  const roll = random();
+  if (roll < 0.1) return null;
+  if (roll < 0.6) return 80;
+  if (roll < 0.85) return 50 + Math.floor(random() * 30);
+  return 5 + Math.floor(random() * 30);
+}

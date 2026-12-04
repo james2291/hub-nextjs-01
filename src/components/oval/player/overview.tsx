@@ -13,34 +13,12 @@ import {
   Section,
 } from "@/components/oval/primitives";
 import { getPlayer, players, type Player } from "@/data/hub";
-import { generateLineup } from "@/data/squads";
-import { seeded } from "@/lib/seeded";
+import { demoMinutes } from "@/data/squads";
 import { opponentOf, resultFor, sideOf, ukDayMonth } from "@/lib/rugby";
 import { getClub, getFixtures } from "@/server/feeds";
 
 export function possessive(name: string): string {
   return name.endsWith("s") ? `${name}'` : `${name}'s`;
-}
-
-/**
- * TEMPORARY HOLD: placeholder minutes until team sheets are in the feeds. From the demo team sheet
- * where the player is on it (Harlequins), otherwise seeded per player and match. Null = not in
- * the 23.
- */
-function demoMinutes(player: Player, fixtureId: number): number | null {
-  const lineup = generateLineup(fixtureId, player.teamId);
-  if (lineup) {
-    const entry = Object.values(lineup).find((item) => item.name === player.name);
-    return entry ? entry.mins : null;
-  }
-  let hash = fixtureId;
-  for (const char of player.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  const random = seeded(hash);
-  const roll = random();
-  if (roll < 0.1) return null;
-  if (roll < 0.6) return 80;
-  if (roll < 0.85) return 50 + Math.floor(random() * 30);
-  return 5 + Math.floor(random() * 30);
 }
 
 /** A same-position player from the demo data to compare against. */
@@ -53,9 +31,14 @@ export function PlayerOverview({ slug }: { slug: string }) {
   if (!player) return null;
   const club = getClub(player.teamId);
   const peer = peerOf(player);
+  // The player's last six matches in the 23; matches they weren't selected for are left out.
   const recent = club
     ? getFixtures({ club: club.slug })
         .filter((fixture) => fixture.scored)
+        .map((fixture) => ({ fixture, mins: demoMinutes(player, fixture.id) }))
+        .filter(
+          (item): item is { fixture: typeof item.fixture; mins: number } => item.mins !== null,
+        )
         .slice(0, 6)
     : [];
 
@@ -77,7 +60,7 @@ export function PlayerOverview({ slug }: { slug: string }) {
         <Section
           span={8}
           minWidth={600}
-          title={club ? `${possessive(club.name)} recent matches` : "Recent matches"}
+          title={`${possessive(player.name)} recent matches`}
           meta={<PanelLink href={`/players/${slug}/fixtures`}>Fixture Card</PanelLink>}
         >
           <div className="grid h-[30px] grid-cols-[70px_minmax(0,1.1fr)_minmax(0,1.2fr)_20px_56px_110px] items-center gap-2.5 border-b border-line2 px-4 text-[11px] font-medium text-mute">
@@ -89,8 +72,7 @@ export function PlayerOverview({ slug }: { slug: string }) {
             <span className="text-right">Minutes</span>
           </div>
           {club &&
-            recent.map((fixture) => {
-              const mins = demoMinutes(player, fixture.id);
+            recent.map(({ fixture, mins }) => {
               return (
                 <NextLink
                   key={fixture.id}
@@ -110,19 +92,13 @@ export function PlayerOverview({ slug }: { slug: string }) {
                     {fixture.home.score}–{fixture.away.score}
                   </span>
                   <span className="flex items-center justify-end gap-2">
-                    {mins === null ? (
-                      <span className="text-faint">Not in 23</span>
-                    ) : (
-                      <>
-                        <span className="relative h-1.5 w-12 bg-line2" aria-hidden="true">
-                          <span
-                            className="absolute inset-y-0 left-0 bg-win"
-                            style={{ width: `${(mins / 80) * 100}%` }}
-                          />
-                        </span>
-                        <span className="w-7 text-right tabular-nums">{mins}&apos;</span>
-                      </>
-                    )}
+                    <span className="relative h-1.5 w-12 bg-line2" aria-hidden="true">
+                      <span
+                        className="absolute inset-y-0 left-0 bg-win"
+                        style={{ width: `${(mins / 80) * 100}%` }}
+                      />
+                    </span>
+                    <span className="w-7 text-right tabular-nums">{mins}&apos;</span>
                   </span>
                 </NextLink>
               );

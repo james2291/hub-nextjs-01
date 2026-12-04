@@ -1,8 +1,8 @@
 "use client";
 
 // TEMPORARY HOLD: seeded values until the event feed exists.
-// Match momentum (ILLUSTRATIVE): a line through five-minute readings. Above the centre line the
-// home side is on top, below it the away side. Territory or possession. Values are seeded per
+// Match Flow (ILLUSTRATIVE; was "Match momentum"): a line through five-minute readings. Above the
+// centre line the home side is on top, below it the away side. Territory or possession. Values are seeded per
 // match until the event feed exists. Click or focus a five-minute block for its reading.
 import { Play } from "lucide-react";
 import NextLink from "next/link";
@@ -69,7 +69,7 @@ export function Momentum({
   return (
     <section className="overflow-hidden rounded border border-line bg-panel">
       <div className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line2 px-4 py-2">
-        <h2 className="text-[13px] font-semibold">Match momentum</h2>
+        <h2 className="text-[13px] font-semibold">Match Flow</h2>
         <span className="ml-auto hidden text-xs text-mute md:inline">
           Above the line: {home} on top · below: {away}
         </span>

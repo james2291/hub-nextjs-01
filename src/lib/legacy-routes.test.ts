@@ -19,6 +19,14 @@ describe("legacyRedirect", () => {
     );
   });
 
+  it("sends old video and clips tabs to the Video tab", () => {
+    expect(legacyRedirect("/teams/harlequins/video-centre")).toBe("/teams/harlequins/video");
+    expect(legacyRedirect("/players/marcus-smith/clips")).toBe("/players/marcus-smith/video");
+    expect(legacyRedirect("/referees/christophe-ridley/video-centre")).toBe(
+      "/referees/christophe-ridley/video",
+    );
+  });
+
   it("maps legacy match tabs", () => {
     expect(legacyRedirect("/matches/289001/lineups")).toBe("/matches/289001");
     expect(legacyRedirect("/matches/289001/player-data")).toBe("/matches/289001/match-centre");
