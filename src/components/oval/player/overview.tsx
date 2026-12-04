@@ -13,34 +13,12 @@ import {
   Section,
 } from "@/components/oval/primitives";
 import { getPlayer, players, type Player } from "@/data/hub";
-import { generateLineup } from "@/data/squads";
-import { seeded } from "@/lib/seeded";
+import { demoMinutes } from "@/data/squads";
 import { opponentOf, resultFor, sideOf, ukDayMonth } from "@/lib/rugby";
 import { getClub, getFixtures } from "@/server/feeds";
 
 export function possessive(name: string): string {
   return name.endsWith("s") ? `${name}'` : `${name}'s`;
-}
-
-/**
- * TEMPORARY HOLD: placeholder minutes until team sheets are in the feeds. From the demo team sheet
- * where the player is on it (Harlequins), otherwise seeded per player and match. Null = not in
- * the 23.
- */
-function demoMinutes(player: Player, fixtureId: number): number | null {
-  const lineup = generateLineup(fixtureId, player.teamId);
-  if (lineup) {
-    const entry = Object.values(lineup).find((item) => item.name === player.name);
-    return entry ? entry.mins : null;
-  }
-  let hash = fixtureId;
-  for (const char of player.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  const random = seeded(hash);
-  const roll = random();
-  if (roll < 0.1) return null;
-  if (roll < 0.6) return 80;
-  if (roll < 0.85) return 50 + Math.floor(random() * 30);
-  return 5 + Math.floor(random() * 30);
 }
 
 /** A same-position player from the demo data to compare against. */

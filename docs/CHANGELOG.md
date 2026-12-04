@@ -4,6 +4,21 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 (`design/oval-hub-handoff/` is now `docs/design/HANDOFF.md`, the shadcn UI kit and
 `src/lib/link.tsx` were removed on 16 Nov 2026).
 
+## 4 Dec 2026 (night): Video tab on teams, players and referees
+
+- New **Video** tab on every team, player and referee, with two views (`?view=`):
+  - **Event Centre:** search coded events across the subject's played matches by event group,
+    last 5 / last 10 / whole season, and free text; tick clips (or select all) and add them to a
+    new or existing playlist; watch a clip with previous / next. Players only get matches they
+    were in the 23 for. Groups differ by subject (team: tries, lineouts, scrums…; player: carries,
+    tackles, passes…; referee: penalties, cards, TMO reviews…).
+  - **Playlists:** create, play, remove clips from and delete your playlists; a playlist can mix
+    clips from any team, player or referee.
+- Matches are real; events are demo (`src/data/video-events.ts`), playlists live in the browser
+  (`src/lib/playlists.ts`) until `/api/v1/events` and `/api/v1/playlists` are connected, and the
+  player is illustrative until the video service is.
+- Old `video-centre`, `video-library` and `clips` tab URLs now redirect to Video.
+
 ## 4 Dec 2026 (evening): Top 20s, Squad filters, rankings under the table
 
 - **Competition → Stats** now has three views: **Top 20s**, **Team stats** and **Player stats**

@@ -22,16 +22,19 @@ export const entityNavigation: Record<EntityKind, EntityTab[]> = {
     { label: "Fixture Card", slug: "fixtures" },
     { label: "Squad", slug: "squad" },
     { label: "Stats", slug: "stats" },
+    { label: "Video", slug: "video" },
   ],
   player: [
     { label: "Overview", slug: "" },
     { label: "Fixture Card", slug: "fixtures" },
     { label: "Stats", slug: "stats" },
+    { label: "Video", slug: "video" },
   ],
   referee: [
     { label: "Overview", slug: "" },
     { label: "Fixture Card", slug: "fixtures" },
     { label: "Stats", slug: "stats" },
+    { label: "Video", slug: "video" },
   ],
 };
 

@@ -66,6 +66,9 @@ See `docs/data-reality.md` for what is real, demo and illustrative on each page.
   live. Delete, don't hide behind `HUB_DEMO`.
 - **Match Centre** renders v2 payloads generically (`match-centre/upstream-view.tsx`). Replace
   with purpose-built panels as each reshaper lands.
+- **Video tab** (teams, players, referees): switch the Event Centre to `/api/v1/events` (delete
+  `src/data/video-events.ts`) and playlists to `/api/v1/playlists` per user (replace
+  `src/lib/playlists.ts`, which keeps them in the browser).
 - **Video player.** When it's built, add the Xeatre media host to `media-src` in the CSP
   (`next.config.ts`).
 
