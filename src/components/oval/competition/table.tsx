@@ -1,6 +1,7 @@
 // Competition Table tab (prototype Competition): champions, leaders, the user's club and tries,
-// then the full table beside the play-offs. Server component; the table itself is client.
+// then the full table beside the play-offs, with club rankings and season totals under it. Server component; the table itself is client.
 import { PageBody } from "@/components/oval/app-shell";
+import { ClubRankings } from "@/components/oval/competition/club-rankings";
 import { KnockoutsPanel, winnerSide } from "@/components/oval/competition/overview";
 import { LeagueTable } from "@/components/oval/league-table";
 import { DataNote, KpiStrip, PanelGrid, Section, type Kpi } from "@/components/oval/primitives";
@@ -71,6 +72,7 @@ export function CompetitionTable({ slug }: { slug: string }) {
         </Section>
         <KnockoutsPanel slug={slug} span={3} />
       </PanelGrid>
+      <ClubRankings slug={slug} />
     </PageBody>
   );
 }
