@@ -1,5 +1,5 @@
 // Match Overview (prototype Match-Story). Score, half-time, date, venue and round are from the
-// fixtures feed; momentum and top stats are ILLUSTRATIVE (src/lib/match-illustrative.ts) and the
+// fixtures feed; Match Flow and top stats are ILLUSTRATIVE (src/lib/match-illustrative.ts) and the
 // lineup shows positions until the event and team-sheet
 // feeds exist. The timeline shows only what the feed knows. Server component.
 import NextLink from "next/link";
@@ -65,8 +65,8 @@ export function MatchOverview({ fixture, played }: { fixture: Fixture; played: b
       {played ? (
         <>
           <DataNote label="ILLUSTRATIVE">
-            Score, half-time, date, venue and round are from the feed. Momentum, match stats and the
-            lineup are illustrative until the Hub API sends them.
+            Score, half-time, date, venue and round are from the feed. Match Flow, match stats and
+            the lineup are illustrative until the Hub API sends them.
           </DataNote>
           <Momentum
             matchId={fixture.id}
@@ -77,7 +77,7 @@ export function MatchOverview({ fixture, played }: { fixture: Fixture; played: b
         </>
       ) : (
         <DataNote>
-          Not played yet. Kick-off {ukTime(fixture.dateTime)} UK. Momentum and match stats appear
+          Not played yet. Kick-off {ukTime(fixture.dateTime)} UK. Match Flow and match stats appear
           once the match has been played and the event feed is connected.
         </DataNote>
       )}

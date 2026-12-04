@@ -276,3 +276,26 @@
 @utility mesh-background {
   background: var(--background);
 }
+
+/* Live XML downloader: a highlight sweeping along the bar while it runs. Static for reduced motion. */
+@keyframes live-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.live-sweep {
+  background-image: linear-gradient(90deg, transparent 0%, var(--club) 50%, transparent 100%);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: live-sweep 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-sweep {
+    animation: none;
+    background-image: none;
+    background-color: var(--club);
+  }
+}

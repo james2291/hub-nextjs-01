@@ -19,6 +19,14 @@ Newest first. Earlier entries describe the state at the time; paths may have mov
 - **Player → Overview:** recent matches are the player's last six in the matchday 23 (matches
   they weren't selected for are left out), with placeholder minutes from the demo team sheets
   for Harlequins players and seeded for others, until team sheets are in the feeds.
+- **Match → Feeds:** Live XML has its own panel: a download interval (5 s minimum, the server's
+  rate limit), Start and Stop, a moving bar and pulsing dot while it runs, and the last save.
+  Chrome and Edge ask once where to save and overwrite that file each interval; other browsers
+  download a new copy each time (`match/live-xml-downloader.tsx`, Playwright tested). The other
+  files are grouped: **Event and team XML** (event XML, SuperScout team XML, event JSON), **CSV
+  reports** (event CSV; team and player match reports coming soon) and **Video angles**
+  (broadcast in the Video tab; wide, tight and end-on coming soon). The exports list is removed.
+- **Match → Overview:** "Match momentum" is now **Match Flow**.
 
 ## 4 Dec 2026 (later): cohesion totals, normalised map, match Feeds
 
