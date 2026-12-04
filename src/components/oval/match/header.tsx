@@ -1,7 +1,7 @@
 "use client";
 
 // Match header (prototype Match-Story): crests, clubs, score, full-time line and the Overview /
-// Video / Stats tabs. Score, date, venue and round come from the fixtures feed.
+// Match Centre / Video / Stats / Feeds tabs. Score, date, venue and round come from the fixtures feed.
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -15,6 +15,7 @@ export const MATCH_TABS = [
   { label: "Match Centre", slug: "match-centre" },
   { label: "Video", slug: "video" },
   { label: "Stats", slug: "stats" },
+  { label: "Feeds", slug: "feeds" },
 ];
 
 export function MatchHeader({ fixture, now }: { fixture: Fixture; now: string }) {

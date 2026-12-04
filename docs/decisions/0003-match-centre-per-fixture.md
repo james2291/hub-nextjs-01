@@ -11,8 +11,12 @@ The Match Centre was first built as a competition tab with a fixture picker
 ## Decision
 
 The Match Centre is `/matches/{matchId}/match-centre`, beside Overview, Video and Stats. The
-Fixture Card's arrow opens it. Live XML is in each fixture's Match Centre and on Competition →
-Feeds, not on the Fixture Card.
+Fixture Card's arrow opens it. Live XML is in each fixture's Match Centre, not on the Fixture
+Card.
+
+_Update, 4 Dec 2026:_ Live XML and the event files moved out of the Match Centre and off
+Competition → Feeds to a Feeds tab on each match (`/matches/{id}/feeds`), beside Stats. The
+Match Centre links to it; the old `live-xml` and `feeds` URLs redirect.
 
 ## Consequences
 

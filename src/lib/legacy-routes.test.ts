@@ -6,10 +6,16 @@ describe("legacyRedirect", () => {
   it("maps legacy entity tabs", () => {
     expect(legacyRedirect("/teams/harlequins/players")).toBe("/teams/harlequins/squad");
     expect(legacyRedirect("/competitions/gallagher-prem/live-xml")).toBe(
-      "/competitions/gallagher-prem/feeds",
+      "/competitions/gallagher-prem/fixtures",
     );
     expect(legacyRedirect("/referees/christophe-ridley/match-room")).toBe(
       "/referees/christophe-ridley",
+    );
+  });
+
+  it("sends the old competition Feeds tab to the Fixture Card", () => {
+    expect(legacyRedirect("/competitions/gallagher-prem/feeds")).toBe(
+      "/competitions/gallagher-prem/fixtures",
     );
   });
 

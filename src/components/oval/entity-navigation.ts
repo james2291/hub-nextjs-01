@@ -16,7 +16,6 @@ export const entityNavigation: Record<EntityKind, EntityTab[]> = {
     { label: "Table", slug: "table" },
     { label: "Teams & players", slug: "people" },
     { label: "Stats", slug: "stats" },
-    { label: "Feeds", slug: "feeds", tag: "Analyst" },
   ],
   team: [
     { label: "Overview", slug: "" },

@@ -1,5 +1,6 @@
-// Server wrapper for the Squad tab: the club's next fixture and last ten played fixtures (hub
-// clock, real feeds), demo team sheets for those fixtures, and the demo roster.
+// Server wrapper for the Squad tab: the club's next fixture and its played fixtures (hub clock,
+// real feeds), demo team sheets for those fixtures, and the demo roster. Cohesion counts every
+// played match; Past lineups shows the latest ten.
 import { TeamSquad, type SquadPlayer } from "@/components/oval/team/squad";
 import { players } from "@/data/hub";
 import {
@@ -39,16 +40,15 @@ export function TeamSquadPage({ slug }: { slug: string }) {
         : null,
     }));
 
-  const recent: Array<{ match: LineupMatch; lineup: Lineup }> = [];
+  const history: Array<{ match: LineupMatch; lineup: Lineup }> = [];
   if (hasDemoSquad(slug)) {
     const played = getFixtures({ club: slug })
       .filter((fixture) => fixture.scored && isPlayed(fixture.dateTime, now))
-      .sort((a, b) => b.dateTime.localeCompare(a.dateTime))
-      .slice(0, 10);
+      .sort((a, b) => b.dateTime.localeCompare(a.dateTime));
     for (const fixture of played) {
       const match = lineupMatch(fixture, slug);
       const lineup = generateLineup(fixture.id, slug);
-      if (match && lineup) recent.push({ match, lineup });
+      if (match && lineup) history.push({ match, lineup });
     }
   }
   const pool = hasDemoSquad(slug)
@@ -62,7 +62,8 @@ export function TeamSquadPage({ slug }: { slug: string }) {
       sheetDue={next ? sheetDue(next) : null}
       players={roster}
       pool={pool}
-      recent={recent}
+      recent={history.slice(0, 10)}
+      lineups={history.map((item) => item.lineup)}
     />
   );
 }
